@@ -5,7 +5,8 @@ import datetime
 from dataclasses import dataclass
 from typing import Optional
 
-EXAM_PATTERN = re.compile(r'\b(exam|test|midterm|final)\b', re.IGNORECASE)
+# "Exam 2", "Test 3", "Final Exam", or a bare "Midterm"/"Final 1"; not "Final Report" or "Midterm Report"
+EXAM_PATTERN = re.compile(r'\b(exam|test)\b|^\s*(midterm|final)s?\s*\d*\s*$', re.IGNORECASE)
 
 
 @dataclass
